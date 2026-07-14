@@ -140,13 +140,16 @@ button{
 .art-stage{
   position:relative;
   width:100%;
-  min-height:63vh;
-  max-height:74vh;
+  aspect-ratio: 4 / 5;
+  min-height:420px;
+  max-height:min(78svh, 760px);
   overflow:hidden;
   background:#0b1417;
 }
 
 .art-img{
+  position:absolute;
+  inset:0;
   width:100%;
   height:100%;
   object-fit:cover;
@@ -174,7 +177,7 @@ button{
   right:0;
   bottom:0;
   z-index:2;
-  padding:18px 16px 18px;
+  padding:16px 16px calc(18px + env(safe-area-inset-bottom, 0px));
   text-align:center;
 }
 
@@ -192,7 +195,7 @@ button{
 }
 
 .lyric-line{
-  min-height:94px;
+  min-height:72px;
   display:grid;
   place-items:center;
   font-family:"Noto Serif Bengali", serif;
@@ -439,7 +442,9 @@ button{
   }
 
   .art-stage{
-    min-height:68vh;
+    aspect-ratio: 5 / 6;
+    min-height:560px;
+    max-height:min(82svh, 900px);
   }
 
   .lyric-overlay{
@@ -448,7 +453,7 @@ button{
 
   .lyric-line{
     font-size:clamp(1.45rem, 3.6vw, 2.2rem);
-    min-height:104px;
+    min-height:86px;
   }
 }
 
@@ -463,11 +468,25 @@ button{
   }
 
   .art-stage{
-    min-height:72vh;
-    max-height:76vh;
+    aspect-ratio: 5 / 4;
+    min-height:620px;
+    max-height:min(84svh, 980px);
   }
 
   .player-panel{
     padding:18px 22px 20px;
   }
+}
+
+
+/* Tiny safety fixes for mobile browsers */
+.story-card,
+.player-panel,
+.seek-bar{
+  width:100%;
+}
+
+.art-gradient,
+.lyric-overlay{
+  pointer-events:none;
 }

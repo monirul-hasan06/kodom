@@ -202,6 +202,11 @@ function makePetals() {
   }
 }
 
+music.currentTime = 0;
+currentTimeEl.textContent = "00:00";
+durationTimeEl.textContent = "01:00";
+setProgressVisual(0);
+
 makeRain();
 makePetals();
 showLyric("♪");
