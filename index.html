@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Kodom Romantic Mobile View</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="intro" id="intro">
+    <div class="intro-card">
+      <div class="intro-chip">Made for phone view</div>
+      <h1>For You</h1>
+      <p>বৃষ্টি, কদম আর একটি soft proposal moment.</p>
+      <button id="openBtn">Open This</button>
+    </div>
+  </div>
+
+  <audio id="music" preload="auto">
+    <source src="assets/kodom.mp3" type="audio/mpeg" />
+  </audio>
+
+  <div class="bg-glow glow-a"></div>
+  <div class="bg-glow glow-b"></div>
+  <div class="rain" id="rain"></div>
+  <div class="petals" id="petals"></div>
+
+  <main class="app-shell">
+    <header class="top-badge">
+      <span>Rainy Proposal Vibe</span>
+    </header>
+
+    <section class="story-card">
+      <div class="art-stage">
+        <img src="assets/proposal-scene.png" alt="romantic proposal art" class="art-img" />
+        <div class="art-gradient"></div>
+
+        <div class="lyric-overlay">
+          <div class="lyric-mini">Now Playing</div>
+          <div id="lyricLine" class="lyric-line">♪</div>
+        </div>
+      </div>
+
+      <div class="player-panel">
+        <div class="song-row">
+          <div>
+            <div class="song-title">Kodom – Romantic Cut</div>
+            <div class="song-sub">Soft rainy proposal experience</div>
+          </div>
+
+          <div class="pill-live">
+            <span class="dot"></span>
+            Music
+          </div>
+        </div>
+
+        <div class="times">
+          <span id="currentTime">00:00</span>
+          <span id="durationTime">01:00</span>
+        </div>
+
+        <div class="seek-wrap">
+          <div class="seek-bar" id="progressBar" aria-label="Seek bar" role="slider" tabindex="0">
+            <div class="seek-fill" id="progressFill"></div>
+            <div class="seek-thumb" id="progressThumb"></div>
+            <div class="hover-line" id="hoverLine"></div>
+            <div class="time-tip" id="timeTooltip">00:00</div>
+          </div>
+        </div>
+
+        <div class="controls">
+          <button class="control-btn primary" id="playPauseBtn">Pause</button>
+          <button class="control-btn" id="restartBtn">Restart</button>
+        </div>
+
+        <p class="helper-text">
+          Phone-এ touch বা drag করলে bar-এর time দেখা যাবে, এবং click/touch করে seek করা যাবে।
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
